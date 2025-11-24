@@ -8,7 +8,7 @@ This project demonstrates how to deploy **PostgreSQL on Kubernetes using a custo
 
 ---
 
-## 📦 Project Structure
+## Project Structure
 
 ```
 postgres-k8s/
