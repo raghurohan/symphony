@@ -1,0 +1,7 @@
+namespace: database
+
+postgresql:
+  image:
+    repository: postgres
+    tag: "16"
+  password: "supersecret"

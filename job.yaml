@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: create-test-db-job
+  namespace: database
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: psql-client
+          image: postgres:16
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: my-postgres-secret
+                  key: POSTGRES_PASSWORD
+          command: ["bash", "-c"]
+          args:
+            - >
+              echo "Creating DB 'test'...";
+              psql
+              -h postgress
+              -p 5432
+              -U postgres
+              -d postgres
+              -c "CREATE DATABASE test;";
